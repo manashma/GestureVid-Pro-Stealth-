@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GestureVid Pro Stealth</title>
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="popup-body">
+    <header class="topbar">
+        <div class="brand">
+            <img class="brand-logo" src="icons/logo.svg" alt="GestureVid Pro Stealth">
+            <div>
+                <div class="brand-title">GestureVid Pro Stealth <span class="ver-tag">v11.0</span></div>
+                <div class="brand-sub" id="currentHost">Checking current site...</div>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch Matte Black / Crisp White Theme">
+                <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="openDashboardBtn" title="Open Full Command Center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <section class="shield-hero" id="shieldHero">
+        <div class="hero-row">
+            <div>
+                <div class="status-line">
+                    <span class="status-dot"></span>
+                    <div class="row-title" id="shieldStatusTitle">Stealth Shield Active</div>
+                </div>
+                <div class="row-desc" id="shieldStatusSub">Institutional 200 OK Stealth + Bait-Safe Guard</div>
+            </div>
+            <button type="button" class="power-btn" id="sitePowerBtn" title="Toggle Shield on This Site">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+            </button>
+        </div>
+        <div class="stats-strip">
+            <div class="stat-box">
+                <div class="stat-num" id="statTabBlocked">0</div>
+                <div class="stat-lbl">This Page</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num accent-num" id="statTabSpoofed">0</div>
+                <div class="stat-lbl">Cloaked</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statLifetime">0</div>
+                <div class="stat-lbl">Total Saved</div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <button type="button" class="tab-btn active" data-tab="shieldTab">
+            <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Stealth Shield
+        </button>
+        <button type="button" class="tab-btn" data-tab="gestureTab">
+            <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Video Controls
+        </button>
+    </nav>
+
+    <section id="shieldTab" class="tab-panel active">
+        <div class="card">
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Blocking Profile</div>
+                    <div class="row-desc">Stealth passes anti-adblock checks silently</div>
+                </div>
+                <select id="stealthMode" class="compact-select">
+                    <option value="stealth">Stealth (Default)</option>
+                    <option value="aggressive">Aggressive</option>
+                    <option value="balanced">Balanced</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Auto-Redirect &amp; Modal Guard</div>
+                    <div class="row-desc">Zero-flash popup &amp; external app-link blocker</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="redirectModalKiller"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Anti-Adblock &amp; Bait Immunity</div>
+                    <div class="row-desc">Universal 200 OK shims + bait-safe hiding</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="antiAdblockDefuser"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">YouTube &amp; Video Ad Shield</div>
+                    <div class="row-desc">In-flight stream pruning + fast auto-skip</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="ytStreamPruner"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Video Clickjack Overlay Guard</div>
+                    <div class="row-desc">Removes invisible ad traps over players</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="clickjackKiller"><span class="slider"></span></label>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn" id="zapperBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Element Zapper
+                </button>
+                <button type="button" class="btn btn-primary" id="syncListsBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    Update Lists
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Telemetry (<span id="ruleCountBadge">0</span> active rules)
+            </div>
+            <div class="log-list" id="recentLogs">
+                <div class="row-desc">No intercepted requests on this tab yet.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gestureTab" class="tab-panel">
+        <div class="card">
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Video Gestures Master</div>
+                    <div class="row-desc">Zero-pause double-tap + matte video HUD</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="gesturesEnabled"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Double-Tap Seek: <span id="seekVal">10s</span></div>
+                    <input type="range" id="seekShort" min="5" max="60" step="5" value="10">
+                </div>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Horizontal Swipe</div>
+                    <div class="row-desc">Scrub timeline or adjust playback speed</div>
+                </div>
+                <select id="horizontalAction" class="compact-select">
+                    <option value="scrub">Timeline Scrub</option>
+                    <option value="speed">Speed Swipe</option>
+                    <option value="off">Disabled</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Audio Booster (300%)</div>
+                    <div class="row-desc">Web Audio GainNode beyond 100%</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="audioBoost"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">In-Video Pro Mini-Dock</div>
+                    <div class="row-desc">Collapsible bar anchored inside video frame</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="miniDock"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Background Play</div>
+                    <div class="row-desc">Prevent auto-pause on tab/screen switch</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="backgroundPlay"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+                <div class="row-text">
+                    <div class="row-title">Pinch-to-Zoom Video</div>
+                    <div class="row-desc">Two-finger scale 1.0x to 3.0x</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="pinchZoom"><span class="slider"></span></label>
+            </div>
+        </div>
+    </section>
+
+    <footer class="eco-footer">
+        <a class="eco-brand" href="https://coinbelieve.com" target="_blank" rel="noopener noreferrer">
+            <img class="eco-logo" src="icons/coinbelieve-logo.png" alt="CoinBelieve">
+            <div>
+                <div class="eco-title">A product of CoinBelieve Ecosystem</div>
+                <div class="eco-sub">Crypto Research &amp; Web Utilities</div>
+            </div>
+        </a>
+        <div class="eco-actions">
+            <button type="button" class="eco-link-btn" id="openEcoModalBtn">About</button>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="ecoModal" role="dialog" aria-modal="true" aria-labelledby="ecoModalTitle">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeEcoModalBtn" title="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <img class="modal-logo" src="icons/coinbelieve-logo.png" alt="CoinBelieve Ecosystem">
+            <div class="modal-kicker">A product of CoinBelieve Ecosystem</div>
+            <div class="modal-title" id="ecoModalTitle">CoinBelieve Crypto Ecosystem</div>
+            <p class="modal-desc">
+                GestureVid Pro Stealth v11.0 is an independent, local-first media and stealth browsing utility built by the CoinBelieve crypto research &amp; market intelligence ecosystem. Zero accounts, zero tracking.
+            </p>
+            <div class="modal-meta">
+                <div class="modal-meta-item">
+                    <div class="modal-meta-lbl">Build</div>
+                    <div class="modal-meta-val">v12.0.0 MV2</div>
+                </div>
+                <div class="modal-meta-item">
+                    <div class="modal-meta-lbl">Architecture</div>
+                    <div class="modal-meta-val">100% Local</div>
+                </div>
+            </div>
+            <div class="btn-row">
+                <a class="btn btn-primary" href="https://coinbelieve.com" target="_blank" rel="noopener noreferrer">Visit CoinBelieve</a>
+                <a class="btn" href="https://thisisme.bio/dorazombiiee" target="_blank" rel="noopener noreferrer">Creator</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg">Saved</div>
+    <script src="js/popup.js"></script>
+</body>
+</html>

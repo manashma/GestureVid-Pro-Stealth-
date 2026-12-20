@@ -1,0 +1,93 @@
+{
+  "manifest_version": 2,
+  "name": "GestureVid Pro Stealth",
+  "short_name": "GestureVid Stealth",
+  "version": "12.0.0",
+  "description": "A product of CoinBelieve Ecosystem: Institutional-grade Zero-Breakage Stealth MV2 AdBlocker + GestureVid Pro mobile & desktop video controls.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "activeTab",
+    "alarms",
+    "webNavigation",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "js/stealth-surrogates.js",
+      "js/filter-engine.js",
+      "js/background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "js/stealth-shield.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "exclude_matches": [
+        "*://coinbelieve.com/*",
+        "*://*.coinbelieve.com/*"
+      ]
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ],
+      "js": [
+        "js/svg-icons.js",
+        "js/gesture-engine.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "exclude_matches": [
+        "*://coinbelieve.com/*",
+        "*://*.coinbelieve.com/*"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gv-ultimate-x4dd5@android.addon",
+      "strict_min_version": "113.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "113.0"
+    }
+  },
+  "browser_action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    },
+    "default_title": "GestureVid Pro Stealth",
+    "default_popup": "popup.html",
+    "browser_style": false
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GestureVid Pro Stealth v11.0 — Command Center</title>
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="dashboard-body">
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <img class="brand-logo" src="icons/logo.svg" alt="GestureVid Pro Stealth">
+                <div>
+                    <div class="brand-title">GestureVid Pro Stealth <span class="ver-tag">v11.0</span></div>
+                    <div class="brand-sub">A product of CoinBelieve Ecosystem — Institutional Stealth Shield &amp; Video Controls</div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch Matte Black / Crisp White Theme">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                <button type="button" class="eco-link-btn" id="openEcoModalBtn">CoinBelieve Ecosystem</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button type="button" class="tab-btn active" data-tab="dashShield">Stealth AdBlocker</button>
+            <button type="button" class="tab-btn" data-tab="dashGestures">Video &amp; Gestures</button>
+            <button type="button" class="tab-btn" data-tab="dashFilters">Filter Lists &amp; Rules</button>
+            <button type="button" class="tab-btn" data-tab="dashBackup">Backup &amp; Reset</button>
+        </nav>
+
+        <section id="dashShield" class="tab-panel active">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">Stealth AdBlocker &amp; Anti-Detection Defense</div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Stealth AdBlocker Master</div><div class="row-desc">Full token-indexed network, header &amp; bait-safe cosmetic blocker</div></div>
+                        <label class="switch"><input type="checkbox" id="adblockEnabled"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Blocking Profile</div></div>
+                        <select id="stealthMode" class="compact-select">
+                            <option value="stealth">Stealth 200 OK (Recommended)</option>
+                            <option value="aggressive">Aggressive Block</option>
+                            <option value="balanced">Balanced</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Auto-Redirect &amp; App Modal Guard</div><div class="row-desc">Silently blocks 302 ad bounces, click-hijacks &amp; external app prompts</div></div>
+                        <label class="switch"><input type="checkbox" id="redirectModalKiller"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Zero-Flash Popunder Reaper</div><div class="row-desc">Swallows background popups &amp; silently closes ad tabs</div></div>
+                        <label class="switch"><input type="checkbox" id="popupKiller"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Universal Anti-Adblock Immunity</div><div class="row-desc">Bait-immune hiding, 200 OK shims &amp; nag wall buster</div></div>
+                        <label class="switch"><input type="checkbox" id="antiAdblockDefuser"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">In-Flight 200 OK Surrogates &amp; HTML Stripper</div><div class="row-desc">Rewrites blocked ad scripts under real HTTPS + strips inline traps</div></div>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <label class="switch" title="200 OK Stream Surrogates"><input type="checkbox" id="streamSurrogates"><span class="slider"></span></label>
+                            <label class="switch" title="HTML Stream Filter"><input type="checkbox" id="htmlStreamFilter"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Invisible Browser-Level User CSS</div><div class="row-desc">Hides ads outside page DOM with bait-probe immunity</div></div>
+                        <label class="switch"><input type="checkbox" id="userOriginCss"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Synchronous Domain Scriptlets</div><div class="row-desc">Cached domain-scoped anti-adblock rules (zero site harm)</div></div>
+                        <label class="switch"><input type="checkbox" id="scriptletsEnabled"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">YouTube StreamFilter &amp; Video Skipper</div><div class="row-desc">Strips video ads in-flight + fast-skip fallback</div></div>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <label class="switch" title="YT StreamFilter"><input type="checkbox" id="ytStreamPruner"><span class="slider"></span></label>
+                            <label class="switch" title="Video Skipper"><input type="checkbox" id="videoAdSkipper"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Clickjack Killer &amp; URL Tracker Stripper</div></div>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <label class="switch" title="Clickjack Killer"><input type="checkbox" id="clickjackKiller"><span class="slider"></span></label>
+                            <label class="switch" title="Strip Trackers"><input type="checkbox" id="stripTrackers"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Cosmetic Hiding &amp; Toolbar Badge</div></div>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <label class="switch" title="Cosmetic Filtering"><input type="checkbox" id="cosmeticFiltering"><span class="slider"></span></label>
+                            <label class="switch" title="Badge Counter"><input type="checkbox" id="showBadge"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Trusted Sites (Whitelist)</div>
+                    <div class="row-desc" style="margin-bottom:8px;">One domain per line where Stealth Shield is paused:</div>
+                    <textarea id="adblockWhitelist" placeholder="trusted-site.com&#10;example.org"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashGestures" class="tab-panel">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">Core Touch &amp; Swipe Controls</div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Enable Video Gestures</div><div class="row-desc">Zero-pause double-tap &amp; matte Shadow-DOM HUD</div></div>
+                        <label class="switch"><input type="checkbox" id="gesturesEnabled"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text">
+                            <div class="row-title">Double-Tap Seek Step: <span id="seekVal">10s</span></div>
+                            <input type="range" id="seekShort" min="5" max="60" step="5" value="10">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Right-Side Volume Swipe</div><div class="row-desc">Vertical drag controls audio level</div></div>
+                        <label class="switch"><input type="checkbox" id="swipeVol"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Audio Booster (Up to 300%)</div><div class="row-desc">Web Audio GainNode above 100%</div></div>
+                        <label class="switch"><input type="checkbox" id="audioBoost"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Left-Side Brightness Swipe</div><div class="row-desc">Vertical drag adjusts brightness 15%-250%</div></div>
+                        <label class="switch"><input type="checkbox" id="swipeBright"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Horizontal Swipe Action</div></div>
+                        <select id="horizontalAction" class="compact-select">
+                            <option value="scrub">Timeline Scrub</option>
+                            <option value="speed">Speed Control</option>
+                            <option value="off">Disabled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Pro Media &amp; Multi-Touch Features</div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Long-Press Turbo Speed</div><div class="row-desc">Hold side zone for instant speed boost</div></div>
+                        <label class="switch"><input type="checkbox" id="longPress"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Turbo Hold Speed</div></div>
+                        <select id="longPressSpeed" class="compact-select">
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2.0x</option>
+                            <option value="2.5">2.5x</option>
+                            <option value="3">3.0x</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Two-Finger Pinch-to-Zoom</div><div class="row-desc">Scale video 1.0x to 3.0x</div></div>
+                        <label class="switch"><input type="checkbox" id="pinchZoom"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Two-Finger Rotate Seek</div><div class="row-desc">Twist gesture seeks +/- 5s</div></div>
+                        <label class="switch"><input type="checkbox" id="rotateSeek"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">In-Video Collapsible Mini-Dock</div><div class="row-desc">Anchored strictly inside video frame</div></div>
+                        <label class="switch"><input type="checkbox" id="miniDock"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Background Play</div><div class="row-desc">Keep playing on tab switch or screen lock</div></div>
+                        <label class="switch"><input type="checkbox" id="backgroundPlay"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Auto-Resume Position</div><div class="row-desc">Restores timestamp on long videos</div></div>
+                        <label class="switch"><input type="checkbox" id="autoResume"><span class="slider"></span></label>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Haptics &amp; Desktop Mouse Swipes</div></div>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <label class="switch" title="Haptics"><input type="checkbox" id="haptics"><span class="slider"></span></label>
+                            <label class="switch" title="Mouse Swipes"><input type="checkbox" id="mouseSwipes"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Gesture Site Rules</div>
+                <div class="row">
+                    <div class="row-text"><div class="row-title">Rule Mode</div></div>
+                    <select id="siteMode" class="compact-select">
+                        <option value="blacklist">Enable Everywhere EXCEPT...</option>
+                        <option value="whitelist">Disable Everywhere EXCEPT...</option>
+                    </select>
+                </div>
+                <textarea id="domainList" placeholder="example.com&#10;twitch.tv"></textarea>
+            </div>
+        </section>
+
+        <section id="dashFilters" class="tab-panel">
+            <div class="card">
+                <div class="card-header">Remote Filter Subscriptions</div>
+                <div id="subscriptionContainer"></div>
+                <div class="btn-row">
+                    <button type="button" class="btn btn-primary" id="updateAllListsBtn">Update All Filter Lists Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Custom Filter Rules (uBO / ABP Syntax &amp; Zapped Elements)</div>
+                <div class="row-desc" style="margin-bottom:8px;">Supports ||domain.com^, $popup, $domain=, $important, ##+js(...), ##^script:has-text(...), and example.com##.banner</div>
+                <textarea id="customFilterRules" placeholder="||ads.example.com^&#10;||pop.example.com^$popup&#10;example.com##+js(nowoif)&#10;example.com##.annoying-banner"></textarea>
+            </div>
+        </section>
+
+        <section id="dashBackup" class="tab-panel">
+            <div class="card">
+                <div class="card-header">Export / Import Settings &amp; Reset</div>
+                <div class="btn-row">
+                    <button type="button" class="btn" id="exportBtn">Export JSON Backup</button>
+                    <button type="button" class="btn" id="importBtn">Import JSON Backup</button>
+                    <button type="button" class="btn btn-danger" id="resetStatsBtn">Reset Counters</button>
+                </div>
+                <input type="file" id="importFile" accept=".json" style="display:none;">
+            </div>
+        </section>
+
+        <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="saveAllBtn">Save All Settings</button>
+        </div>
+
+        <footer class="eco-footer">
+            <a class="eco-brand" href="https://coinbelieve.com" target="_blank" rel="noopener noreferrer">
+                <img class="eco-logo" src="icons/coinbelieve-logo.png" alt="CoinBelieve">
+                <div>
+                    <div class="eco-title">A product of CoinBelieve Ecosystem</div>
+                    <div class="eco-sub">Institutional Crypto Intelligence &amp; Open Web Utilities — coinbelieve.com</div>
+                </div>
+            </a>
+            <div class="eco-actions">
+                <a class="eco-link-btn" href="https://coinbelieve.com" target="_blank" rel="noopener noreferrer">coinbelieve.com</a>
+                <a class="eco-link-btn" href="https://thisisme.bio/dorazombiiee" target="_blank" rel="noopener noreferrer">Creator</a>
+            </div>
+        </footer>
+
+        <div class="modal-overlay" id="ecoModal" role="dialog" aria-modal="true" aria-labelledby="ecoModalTitle">
+            <div class="modal-card">
+                <button type="button" class="modal-close" id="closeEcoModalBtn" title="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <img class="modal-logo" src="icons/coinbelieve-logo.png" alt="CoinBelieve Ecosystem">
+                <div class="modal-kicker">A product of CoinBelieve Ecosystem</div>
+                <div class="modal-title" id="ecoModalTitle">CoinBelieve Crypto Ecosystem</div>
+                <p class="modal-desc">
+                    GestureVid Pro Stealth v11.0 is engineered by CoinBelieve — an institutional crypto research, on-chain analytics, and market intelligence platform. 100% self-contained locally in Firefox with zero accounts and zero telemetry.
+                </p>
+                <div class="modal-meta">
+                    <div class="modal-meta-item">
+                        <div class="modal-meta-lbl">Version</div>
+                        <div class="modal-meta-val">v12.0.0 MV2</div>
+                    </div>
+                    <div class="modal-meta-item">
+                        <div class="modal-meta-lbl">Platform</div>
+                        <div class="modal-meta-val">Firefox + Android</div>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn-primary" href="https://coinbelieve.com" target="_blank" rel="noopener noreferrer">Visit CoinBelieve</a>
+                    <a class="btn" href="https://thisisme.bio/dorazombiiee" target="_blank" rel="noopener noreferrer">Creator</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="dashToast">Settings Saved</div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
